@@ -37,6 +37,32 @@ graph TD
 
 Este frontend se integra con el [Backend FastAPI](https://github.com/RomanOsma/scl_backend_fastapi) a través de su API REST. Es necesario tener el backend configurado y ejecutándose antes de usar el frontend.
 
+## ⚙️ Instalación y ejecución
+
+Necesitas **Python 3** y el [backend FastAPI](https://github.com/RomanOsma/scl_backend_fastapi) en marcha antes de arrancar el frontend.
+
+```bash
+git clone https://github.com/RomanOsma/scl_frontend_django.git
+cd scl_frontend_django
+python -m venv venv
+# Windows: venv\Scripts\activate   |   macOS/Linux: source venv/bin/activate
+pip install -r requirements.txt
+```
+
+Configura un archivo `.env` en la raíz del proyecto Django (parte de `.env.example`):
+
+```ini
+DJANGO_SECRET_KEY=tu-clave-secreta
+FASTAPI_BASE_URL=http://localhost:8000
+```
+
+```bash
+python manage.py migrate
+python manage.py runserver 127.0.0.1:8001
+```
+
+Abre http://127.0.0.1:8001/ (el frontend va en el puerto 8001 para no chocar con el backend en el 8000).
+
 ## 📱 Vistas Principales
 
 ### Portal de Inventario
